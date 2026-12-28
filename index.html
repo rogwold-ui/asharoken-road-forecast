@@ -120,12 +120,12 @@ a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline}
 .tile{background:var(--bg);border-radius:16px;padding:14px 16px}
 .tile b{display:block;font-size:30px;font-weight:600;letter-spacing:-.02em;line-height:1.15}
 .tile span{font-size:13px;color:var(--ink2)}
-.years{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:18px;text-align:center}
-.years div{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:13px;color:var(--ink2)}
-.years i{display:flex;gap:4px;align-items:center;justify-content:center;height:14px}
-.years u{width:12px;height:12px;border-radius:50%;background:var(--bad);text-decoration:none}
+.years{display:grid;grid-template-columns:repeat(17,minmax(0,1fr));gap:2px;margin-top:18px;text-align:center}
+.years div{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;color:var(--ink2);font-variant-numeric:tabular-nums}
+.years i{display:flex;flex-direction:column-reverse;gap:4px;align-items:center;justify-content:flex-start;height:44px}
+.years u{width:11px;height:11px;border-radius:50%;background:var(--bad);text-decoration:none;flex:none}
 .years u.q{background:none;border:2px solid var(--ink2)}
-.years u.z{width:14px;height:2px;border-radius:1px;background:var(--line)}
+.years u.z{width:11px;height:2px;border-radius:1px;background:var(--line);margin-bottom:4px}
 .trow{display:grid;grid-template-columns:9.5em minmax(0,1fr) auto;gap:14px;align-items:baseline;padding:12px 0;border-top:1px solid var(--line)}
 .trow b{font-weight:600}.trow .mid{color:var(--ink2);font-size:15px}.trow .dur{font-weight:600;text-align:right}
 .tlist{margin-top:14px}
@@ -133,28 +133,49 @@ a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline}
 </style>
 <section class="card" id="tracker">
   <h2>Closure tracker</h2>
-  <p class="sub">Times the road was closed at the seawall since January 2020, from village records.</p>
+  <p class="sub">Times the road was closed at the seawall since 2010, from village and federal records.</p>
   <div class="tiles">
-    <div class="tile"><b class="num">3</b><span>closures on record</span></div>
-    <div class="tile"><b class="num">About 8</b><span>hours closed in total</span></div>
+    <div class="tile"><b class="num">14</b><span>closures on record</span></div>
+    <div class="tile"><b class="num">About 50</b><span>hours closed, where a duration was recorded</span></div>
     <div class="tile"><b class="num" id="since">Dec 28, 2026</b><span id="sincelabel">most recent closure</span></div>
-    <div class="tile"><b class="num">2 of 7</b><span>years with a closure</span></div>
+    <div class="tile"><b class="num">8 of 17</b><span>years with a closure</span></div>
   </div>
-  <div class="years" aria-label="Closures by year">
-    <div><i><u class="z"></u></i>2020</div>
-    <div><i><u class="z"></u></i>2021</div>
-    <div><i><u class="q" title="April 18 to 19, 2022: closed, cause unclear"></u></i>2022</div>
-    <div><i><u class="z"></u></i>2023</div>
-    <div><i><u></u></i>2024</div>
-    <div><i><u class="z"></u></i>2025</div>
-    <div><i><u></u><u></u></i>2026</div>
+  <div class="years" aria-label="Closures by year, 2010 to 2026">
+    <div><i><u></u></i>&rsquo;10</div>
+    <div><i><u></u></i>&rsquo;11</div>
+    <div><i><u></u><u></u><u></u></i>&rsquo;12</div>
+    <div><i><u></u><u></u><u></u></i>&rsquo;13</div>
+    <div><i><u class="z"></u></i>&rsquo;14</div>
+    <div><i><u class="z"></u></i>&rsquo;15</div>
+    <div><i><u class="z"></u></i>&rsquo;16</div>
+    <div><i><u></u></i>&rsquo;17</div>
+    <div><i><u></u><u></u></i>&rsquo;18</div>
+    <div><i><u class="z"></u></i>&rsquo;19</div>
+    <div><i><u class="z"></u></i>&rsquo;20</div>
+    <div><i><u class="z"></u></i>&rsquo;21</div>
+    <div><i><u class="q" title="April 18 to 19, 2022: closed, cause unclear"></u></i>&rsquo;22</div>
+    <div><i><u class="z"></u></i>&rsquo;23</div>
+    <div><i><u></u></i>&rsquo;24</div>
+    <div><i><u class="z"></u></i>&rsquo;25</div>
+    <div><i><u></u><u></u></i>&rsquo;26</div>
   </div>
   <div class="tlist">
     <div class="trow"><b>Dec 28, 2026</b><span class="mid num">Nor&rsquo;easter. Closed 12:50 PM, reopened 5:00 PM. Water +3.2 ft, onshore wind 26 kt.</span><span class="dur num">4 h 10 min</span></div>
     <div class="trow"><b>Sep 25 to 27, 2026</b><span class="mid num">Nor&rsquo;easter. Closed briefly while a stranded car was removed. Water up to +3.2 ft, onshore wind 19 kt.</span><span class="dur num">About 1 h</span></div>
     <div class="trow"><b>Apr 3, 2024</b><span class="mid num">Nor&rsquo;easter at the evening high tide. Water +3.1 ft, onshore wind 23 kt.</span><span class="dur num">3 h</span></div>
+    <div class="trow"><b>Nov 16, 2018</b><span class="mid num">Nor&rsquo;easter. Closed at high tide. Water +3.3 ft, onshore wind 16 kt.</span><span class="dur num">3 h</span></div>
+    <div class="trow"><b>Oct 27, 2018</b><span class="mid num">Nor&rsquo;easter. A car was swept off the road before the closure. Water +4.1 ft, onshore wind 19 kt.</span><span class="dur num">5 to 6 h</span></div>
+    <div class="trow"><b>Mar 14, 2017</b><span class="mid num">Blizzard. Water +2.9 ft, onshore wind 21 kt.</span><span class="dur num">2 h 30 min</span></div>
+    <div class="trow"><b>Apr 12, 2013</b><span class="mid num">Easterly gale. Closed about 2 PM after a car drove into the water. Water +1.9 ft, onshore wind 21 kt.</span><span class="dur num">1 h 15 min</span></div>
+    <div class="trow"><b>Mar 6, 2013</b><span class="mid num">Snowstorm. Closed around midnight. Water +1.6 ft, onshore wind 20 kt.</span><span class="dur num">Brief</span></div>
+    <div class="trow"><b>Feb 27, 2013</b><span class="mid num">Easterly winds left rocks and sand on the road. Water +2.8 ft, onshore wind 19 kt.</span><span class="dur num">30 min</span></div>
+    <div class="trow"><b>Dec 26, 2012</b><span class="mid num">Nor&rsquo;easter. Closed 9:37 PM, one lane back at 2:20 AM. Water +2.6 ft, onshore wind 26 kt.</span><span class="dur num">4 h 43 min</span></div>
+    <div class="trow"><b>Oct 29, 2012</b><span class="mid num">Hurricane Sandy. Water +6.1 ft at the night high tide.</span><span class="dur num">About 16 h</span></div>
+    <div class="trow"><b>Jan 12, 2012</b><span class="mid num">Very high tide with heavy splash-over. Traffic stopped for a short time. Water +3.2 ft, onshore wind 11 kt.</span><span class="dur num">Brief</span></div>
+    <div class="trow"><b>Aug 28, 2011</b><span class="mid num">Tropical Storm Irene. Closed by 10:00 AM, one lane open by 5:40 PM. Water +4.6 ft, wind off the land.</span><span class="dur num">About 8 h</span></div>
+    <div class="trow"><b>Mar 13, 2010</b><span class="mid num">Nor&rsquo;easter breached the seawall. Road impassable from that evening; both lanes back on Mar 17 at 4:45 PM. Water +3.7 ft, onshore wind 25 kt.</span><span class="dur num">Not recorded</span></div>
   </div>
-  <p class="sub" style="margin-top:12px">Hollow circle: on April 18 to 19, 2022 the road was closed during a storm, but the record cites a downed pole, so it is not counted. Brief closures may be missing from the records. Updated by hand, last on Dec 28, 2026.</p>
+  <p class="sub" style="margin-top:12px">Compiled from village minutes, notices and storm advisories, the village&rsquo;s X account, NOAA storm records and local news. Records before 2012 are thinner, and brief closures may be missing. Hollow circle: on April 18 to 19, 2022 the road was closed during a storm, but the record cites a downed pole, so it is not counted. Updated by hand, last on Dec 28, 2026.</p>
 </section>
 
 <section class="card">
