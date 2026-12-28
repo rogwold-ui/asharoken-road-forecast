@@ -40,6 +40,8 @@ a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline}
 .pill{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--tone);background:color-mix(in srgb,var(--tone) 12%,transparent);padding:6px 12px;border-radius:999px;margin-top:14px}
 .pill::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--tone)}
 .hero .sub{margin-top:10px}
+.livelink{margin:12px 0 0;font-size:17px;font-weight:600}
+.livelink[hidden]{display:none}
 .scene{width:100%;height:auto;display:block;border-radius:18px}
 @media (max-width:720px){.hero{grid-template-columns:1fr;padding:22px 20px}.scene{order:-1}}
 /* map motion: swell lines roll in from the Sound and brighten with risk (--risk runs 0 to 1) */
@@ -68,6 +70,7 @@ a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline}
     <span class="pill" id="pill">Checking</span>
     <p class="sub" id="range"></p>
     <p class="sub" id="stamp"></p>
+    <p class="livelink" id="livelink" hidden><a href="https://rogwold-ui.github.io/asharoken-road-forecast/">Open the live version &rsaquo;</a></p>
   </div>
   <svg class="scene" id="scene" viewBox="0 0 560 340" role="img" aria-label="Map of Asharoken and Eaton's Neck drawn from Census Bureau shoreline data, with Asharoken Avenue highlighted and a marker at the seawall">
     <defs>
@@ -259,6 +262,7 @@ const bar = p => '<span class="track"><i style="width:' + Math.max(2, Math.round
 // ---- rendering ----
 function render(d) {
   const now = Date.now(), m = build(d, now), hero = $('hero'), scene = $('scene');
+  $('livelink').hidden = !!d.live;
   const stale = !m.tides.length;
   hero.className = 'card hero ' + (stale ? 't-good' : tone(m.p));
   if (stale) {
