@@ -115,6 +115,48 @@ a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline}
 .row .p{text-align:right;font-weight:600;color:var(--tone)}
 @media (max-width:560px){.row{grid-template-columns:5.6em minmax(0,1fr) 3.2em}.row .track{display:none}}
 </style>
+<style>
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:16px}
+.tile{background:var(--bg);border-radius:16px;padding:14px 16px}
+.tile b{display:block;font-size:30px;font-weight:600;letter-spacing:-.02em;line-height:1.15}
+.tile span{font-size:13px;color:var(--ink2)}
+.years{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:18px;text-align:center}
+.years div{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:13px;color:var(--ink2)}
+.years i{display:flex;gap:4px;align-items:center;justify-content:center;height:14px}
+.years u{width:12px;height:12px;border-radius:50%;background:var(--bad);text-decoration:none}
+.years u.q{background:none;border:2px solid var(--ink2)}
+.years u.z{width:14px;height:2px;border-radius:1px;background:var(--line)}
+.trow{display:grid;grid-template-columns:9.5em minmax(0,1fr) auto;gap:14px;align-items:baseline;padding:12px 0;border-top:1px solid var(--line)}
+.trow b{font-weight:600}.trow .mid{color:var(--ink2);font-size:15px}.trow .dur{font-weight:600;text-align:right}
+.tlist{margin-top:14px}
+@media (max-width:560px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.trow{grid-template-columns:1fr auto}.trow .mid{grid-column:1/-1;order:3}}
+</style>
+<section class="card" id="tracker">
+  <h2>Closure tracker</h2>
+  <p class="sub">Times the road was closed at the seawall since January 2020, from village records.</p>
+  <div class="tiles">
+    <div class="tile"><b class="num">3</b><span>closures on record</span></div>
+    <div class="tile"><b class="num">About 8</b><span>hours closed in total</span></div>
+    <div class="tile"><b class="num" id="since">Dec 28, 2026</b><span id="sincelabel">most recent closure</span></div>
+    <div class="tile"><b class="num">2 of 7</b><span>years with a closure</span></div>
+  </div>
+  <div class="years" aria-label="Closures by year">
+    <div><i><u class="z"></u></i>2020</div>
+    <div><i><u class="z"></u></i>2021</div>
+    <div><i><u class="q" title="April 18 to 19, 2022: closed, cause unclear"></u></i>2022</div>
+    <div><i><u class="z"></u></i>2023</div>
+    <div><i><u></u></i>2024</div>
+    <div><i><u class="z"></u></i>2025</div>
+    <div><i><u></u><u></u></i>2026</div>
+  </div>
+  <div class="tlist">
+    <div class="trow"><b>Dec 28, 2026</b><span class="mid num">Nor&rsquo;easter. Closed 12:50 PM, reopened 5:00 PM. Water +3.2 ft, onshore wind 26 kt.</span><span class="dur num">4 h 10 min</span></div>
+    <div class="trow"><b>Sep 25 to 27, 2026</b><span class="mid num">Nor&rsquo;easter. Closed briefly while a stranded car was removed. Water up to +3.2 ft, onshore wind 19 kt.</span><span class="dur num">About 1 h</span></div>
+    <div class="trow"><b>Apr 3, 2024</b><span class="mid num">Nor&rsquo;easter at the evening high tide. Water +3.1 ft, onshore wind 23 kt.</span><span class="dur num">3 h</span></div>
+  </div>
+  <p class="sub" style="margin-top:12px">Hollow circle: on April 18 to 19, 2022 the road was closed during a storm, but the record cites a downed pole, so it is not counted. Brief closures may be missing from the records. Updated by hand, last on Dec 28, 2026.</p>
+</section>
+
 <section class="card">
   <h2>By day</h2>
   <p class="sub">The chance of a closure at any high tide that day.</p>
@@ -306,6 +348,16 @@ const strip = $('hours'), step = dir => strip.scrollBy({ left: dir * 66 * 6, beh
 $('prev').addEventListener('click', () => step(-1)); $('next').addEventListener('click', () => step(1));
 strip.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { step(1); e.preventDefault(); } if (e.key === 'ArrowLeft') { step(-1); e.preventDefault(); } });
 
+// ---- closure tracker: days since the most recent closure ----
+const LAST_CLOSURE = '2026-12-28';
+function sinceLast() {
+  const today = fmtKey(Date.now()).replace(/(\d+)\/(\d+)\/(\d+)/, '$3-$1-$2');
+  const days = Math.round((Date.parse(today) - Date.parse(LAST_CLOSURE)) / 86400e3);
+  if (!(days >= 0)) return;
+  $('since').textContent = days === 0 ? 'Today' : days === 1 ? '1 day' : days + ' days';
+  $('sincelabel').textContent = days === 0 ? 'most recent closure' : 'since the last closure, on Dec 28, 2026';
+}
+sinceLast();
 async function refresh() { render(await load()); }
 refresh(); setInterval(refresh, 30 * 60e3);
 </script>
