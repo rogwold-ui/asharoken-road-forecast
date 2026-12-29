@@ -104,6 +104,21 @@ a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline}
 </section>
 
 <style>
+.linkrow{display:flex;justify-content:space-between;align-items:center;gap:8px 16px;flex-wrap:wrap;padding:16px 24px;color:var(--ink)}
+.linkrow:hover{text-decoration:none}
+.linkrow .l{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap}
+.linkrow b{font-weight:600}
+.linkrow .pill{margin-top:0;font-size:13px;padding:5px 11px}
+.linkrow .go{color:var(--accent);font-weight:600}
+.linkrow:hover .go{text-decoration:underline}
+</style>
+<!-- Seawall tracker link. When the project moves, change the pill text here and update seawall.html. -->
+<a class="card linkrow t-caution" id="seawall-link" href="https://rogwold-ui.github.io/asharoken-road-forecast/seawall.html">
+  <span class="l"><b>Seawall rebuild</b><span class="pill">Funded, not yet out to bid</span></span>
+  <span class="go">Where the project stands &rsaquo;</span>
+</a>
+
+<style>
 .rows{display:flex;flex-direction:column;margin-top:14px}
 .row{display:grid;grid-template-columns:7.2em minmax(0,1fr) minmax(70px,150px) 3.2em;gap:14px;align-items:center;padding:13px 0;border-top:1px solid var(--line)}
 .row:first-child{border-top:0}
@@ -230,6 +245,7 @@ a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline}
   <div><h3>Where the closure record comes from</h3><p>The village&rsquo;s <a href="https://x.com/AsharokenNY">X account</a>, which has posted closures and reopenings since late 2014; trustee <a href="https://asharoken.com/trusteesmeetings.htm">meeting minutes</a>, mayor&rsquo;s messages and storm advisories; NOAA storm records; and local news. Together they show 17 closures since 2010. Minutes from before 2012 are not online, so the earliest years are less complete.</p></div>
   <div><h3>Where the forecast comes from</h3><p>Water levels: the National Weather Service forecasts for the <a href="https://water.noaa.gov/gauges/KPTN6">Kings Point</a> and <a href="https://water.noaa.gov/gauges/BRHC3">Bridgeport</a> tide gauges, which reach about three and a half days ahead. Wind: the <a href="https://www.weather.gov/okx/">Weather Service</a> hourly forecast for Bridgeport airport. Map: U.S. Census Bureau shoreline and road data.</p></div>
   <div><h3>What it cannot see</h3><p>Hurricanes that push water in without a northeast wind, the state of the beach and wall, and the judgment of the police on the night. At 4 feet or more above a typical high tide the page assumes a closure is likely whatever the wind.</p></div>
+  <div><h3>The seawall rebuild</h3><p>The Village plans to replace the 1997 seawall. New York State has committed $12 million, and the Village hopes to start building in spring 2027. Our <a href="https://rogwold-ui.github.io/asharoken-road-forecast/seawall.html">seawall tracker</a> follows the money, the bids, the schedule and the traffic plans, with a link to the public record for every fact.</p></div>
 </section>
 <p class="note">Unofficial estimate, not from the Village of Asharoken. For actual closures check <a href="https://asharoken.com/">asharoken.com</a> or call Asharoken Police at 631-261-7400. In an emergency call 911.</p>
 <p class="credit">Built by Claire and Tomasz, your new neighbors at 563 Asharoken Avenue.</p>
